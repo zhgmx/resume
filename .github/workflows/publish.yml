@@ -4,17 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - Max_Zhang_Resume.yaml
-      - pyproject.toml
-      - uv.lock
-      - scripts/**
+      - Max_Zhang_Resume.tex
       - .github/workflows/publish.yml
   pull_request:
     paths:
-      - Max_Zhang_Resume.yaml
-      - pyproject.toml
-      - uv.lock
-      - scripts/**
+      - Max_Zhang_Resume.tex
       - .github/workflows/publish.yml
   workflow_dispatch:
 
@@ -31,20 +25,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # 4.1.0
         with:
-          fetch-depth: 0
-      - uses: astral-sh/setup-uv@v10.3.0
-        with:
-          python-version: "3.12"
-          enable-cache: true
-      - name: Render pull request preview
-        if: github.event_name == 'pull_request'
-        run: uv run --locked scripts/publish_resume.py
-      - name: Render and publish latest resume
+          root_file: Max_Zhang_Resume.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -outdir=build
+      - name: Publish latest resume
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          R2_BUCKET: resume
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: uv run --locked scripts/publish_resume.py --upload
+        uses: cloudflare/wrangler-action@v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: >-
+            r2 object put resume/resume.pdf --remote
+            --file build/Max_Zhang_Resume.pdf
+            --content-type application/pdf --cache-control no-cache
+            --content-disposition "inline; filename=\"Max_Zhang_Resume.pdf\""

@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks,bookmarks=false,pdftitle={Max Zhang - Resume},pdfauthor={Max Zhang}]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\newcommand{\resumesection}[1]{%
+  \par\addvspace{9pt}%
+  \textbf{#1}\par\nobreak\vspace{2pt}%
+  \hrule\nobreak\vspace{8pt}%
+}
+
+\newlist{entries}{itemize}{1}
+\setlist[entries]{label={}, leftmargin=0.05in, rightmargin=0.05in, nosep, itemsep=4pt}
+\setlist[itemize]{label={\scriptsize\textbullet}, leftmargin=14pt, nosep, itemsep=1pt,
+  before=\raggedright}
+
+\newcommand{\datedentry}[4]{%
+  \item \textbf{#1}\hfill\textit{#3}\par
+  \textit{#2}\hfill\textit{#4}\par
+}
+
+\newcommand{\project}[4]{%
+  \item \href{#2}{\underline{\textbf{#1}}}\enspace\textbar\enspace #3\par
+  #4\par
+}
+
+\newcommand{\contactseparator}{\thinspace\textbullet\thinspace}
+
+\begin{document}
+
+{\centering
+  {\LARGE\bfseries Max Zhang\par}
+  \vspace{3pt}
+  \href{mailto:mx@zhgmx.com}{mx@zhgmx.com}\contactseparator
+  \href{https://zhgmx.com/}{zhgmx.com}\contactseparator
+  \href{https://linkedin.com/in/zhgmx}{linkedin.com/in/zhgmx}\contactseparator
+  \href{https://github.com/zhgmx}{github.com/zhgmx}\par
+}
+
+\resumesection{EDUCATION}
+\begin{entries}
+  \datedentry{Stony Brook University}{Undergraduate Student (Expected May 2030)}
+    {Stony Brook, NY}{Sept 2026 -- May 2030}
+  \begin{itemize}
+    \item Intended Major: Computer Science
+    \item Relevant Coursework (in progress): Object-Oriented Programming, Applied Calculus I.
+  \end{itemize}
+\end{entries}
+
+\resumesection{EXPERIENCE}
+\begin{entries}
+  \datedentry{Project Student Assistant}{Stony Brook University -- Enrollment Management}
+    {Stony Brook, NY}{Oct 2026 -- present}
+  \begin{itemize}
+    \item Proofread content in Technolutions Slate and review academic program forms and web content for an enrollment management team at a university serving 27,700+ students.
+  \end{itemize}
+
+  \datedentry{Software Engineer Intern}{Virtuos Games -- ERP Department}
+    {Shanghai, China}{July 2026 -- Aug 2026}
+  \begin{itemize}
+    \item Built a full-stack business-requirements management application using Next.js, SQL Server, and AI-assisted development for employees and stakeholders across the organization.
+    \item Added automated tests and combined code-quality checks with manual and LLM-assisted reviews to identify implementation issues and improve maintainability.
+  \end{itemize}
+
+  \datedentry{Web Developer \& Technical Consultant}{Assessment Solutions, LLC.}
+    {New York, NY}{Nov 2025 -- May 2026}
+  \begin{itemize}
+    \item Built and deployed the website for an education research and evaluation consultancy serving 30+ partner organizations.
+    \item Managed post-launch content updates, deployments, and technical support as services evolved.
+  \end{itemize}
+\end{entries}
+
+\resumesection{SELECTED PROJECTS}
+\begin{entries}
+  \project{LibreWave}{https://github.com/zhgmx/LibreWave}{Rust, Linux, ALSA, PipeWire, USB, GPUI}
+    {Linux-native audio control and mixing software for Elgato Wave hardware.}
+  \begin{itemize}
+    \item Built a Linux audio-control application for Elgato Wave:3 with a Rust daemon, CLI, and native interface supporting hardware controls and independent monitor and stream mixes.
+    \item Implemented reverse-engineered USB controls with device-state validation, readback verification, and rollback on failed writes.
+    \item Developed a 48 kHz audio mixer with allocation-free processing, integrating ALSA audio I/O, PipeWire routing, and persistent profiles.
+  \end{itemize}
+
+  \project{OpenUtils}{https://github.com/zhgmx/OpenUtils}{Java, Minecraft Forge, Mixin}
+    {Modular Minecraft client mod with customizable HUD tools and gameplay utilities.}
+  \begin{itemize}
+    \item Built a modular Minecraft client mod with 32 feature modules, configurable feature lifecycles, and a drag-and-drop HUD editor with persistent layouts.
+    \item Published 21 releases with 670 Forge-JAR downloads.
+  \end{itemize}
+\end{entries}
+
+\resumesection{SKILLS}
+\begin{entries}[itemsep=3pt]
+  \item \textbf{Languages:} TypeScript, JavaScript, Java, Kotlin, Rust, SQL
+  \item \textbf{Web \& Frameworks:} React, Next.js, SvelteKit, Vite, Tailwind CSS, Express, Node.js, Bun
+  \item \textbf{Tools \& Platforms:} Git, Docker, Podman, Cloudflare, Tailscale, Linux, Technolutions Slate
+  \item \textbf{Databases:} Microsoft SQL Server, SQLite
+  \item \textbf{Testing \& Development:} Automated testing, code review, AI-assisted development
+\end{entries}
+
+\end{document}
