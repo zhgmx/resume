@@ -1,4 +1,5 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[10pt,letterpaper]{article}
+\usepackage{lmodern}
 \usepackage[margin=0.5in]{geometry}
 \usepackage{enumitem}
 \usepackage[hidelinks,bookmarks=false,pdftitle={Max Zhang - Resume},pdfauthor={Max Zhang}]{hyperref}
@@ -7,9 +8,9 @@
 \setlength{\parindent}{0pt}
 
 \newcommand{\resumesection}[1]{%
-  \par\addvspace{9pt}%
+  \par\addvspace{7pt}%
   \textbf{#1}\par\nobreak\vspace{2pt}%
-  \hrule\nobreak\vspace{8pt}%
+  \hrule\nobreak\vspace{5pt}%
 }
 
 \newlist{entries}{itemize}{1}
@@ -22,9 +23,8 @@
   \textit{#2}\hfill\textit{#4}\par
 }
 
-\newcommand{\project}[4]{%
-  \item \href{#2}{\underline{\textbf{#1}}}\enspace\textbar\enspace #3\par
-  #4\par
+\newcommand{\project}[3]{%
+  \item \href{#2}{\underline{\textbf{#1}}}\enspace\textbar\enspace \textit{#3}\par
 }
 
 \newcommand{\contactseparator}{\thinspace\textbullet\thinspace}
@@ -32,7 +32,7 @@
 \begin{document}
 
 {\centering
-  {\LARGE\bfseries Max Zhang\par}
+  {\Large\bfseries Max Zhang\par}
   \vspace{3pt}
   \href{mailto:mx@zhgmx.com}{mx@zhgmx.com}\contactseparator
   \href{https://zhgmx.com/}{zhgmx.com}\contactseparator
@@ -42,62 +42,71 @@
 
 \resumesection{EDUCATION}
 \begin{entries}
-  \datedentry{Stony Brook University}{Undergraduate Student (Expected May 2030)}
-    {Stony Brook, NY}{Sept 2026 -- May 2030}
-  \begin{itemize}
-    \item Intended Major: Computer Science
-    \item Relevant Coursework (in progress): Object-Oriented Programming, Applied Calculus I.
-  \end{itemize}
+  \datedentry{Stony Brook University}{Bachelor of Science in Computer Science (Intended Major)}
+    {Stony Brook, NY}{Expected May 2030}
 \end{entries}
 
 \resumesection{EXPERIENCE}
 \begin{entries}
   \datedentry{Project Student Assistant}{Stony Brook University -- Enrollment Management}
-    {Stony Brook, NY}{Oct 2026 -- present}
+    {Stony Brook, NY}{Oct 2026 -- Present}
   \begin{itemize}
-    \item Proofread content in Technolutions Slate and review academic program forms and web content for an enrollment management team at a university serving 27,700+ students.
+    \item Develop portals and review web content for the Enrollment Management department (undergraduate admissions, financial aid and scholarships, and registrar services) at a university with 27,700+ students.
+    \item Built and launched a Technolutions Slate portal for incoming students to access online orientation, register for information sessions and campus visits, and find schedules and forms.
+    \item Automated post-migration audits of 500+ university pages with a TypeScript CLI and shared reports on broken links and other issues with the affected departments.
+    \item Work with departments across the university to build websites in Modern Campus CMS that connect students with campus programs and resources.
   \end{itemize}
 
-  \datedentry{Software Engineer Intern}{Virtuos Games -- ERP Department}
-    {Shanghai, China}{July 2026 -- Aug 2026}
+  \datedentry{Software Development Intern}{Virtuos Games -- ERP Department}
+    {Shanghai, China}{Jul 2026 -- Aug 2026}
   \begin{itemize}
-    \item Built a full-stack business-requirements management application using Next.js, SQL Server, and AI-assisted development for employees and stakeholders across the organization.
-    \item Added automated tests and combined code-quality checks with manual and LLM-assisted reviews to identify implementation issues and improve maintainability.
+    \item Designed and built a full-stack application with Next.js and SQL Server for business owners, developers, and other stakeholders to manage business requirements.
+    \item Wrote automated tests and used code-quality checks and LLM-assisted code review to find issues in the application.
   \end{itemize}
 
-  \datedentry{Web Developer \& Technical Consultant}{Assessment Solutions, LLC.}
-    {New York, NY}{Nov 2025 -- May 2026}
+  \datedentry{Software Developer}{Freelance}
+    {New York, NY}{Jan 2025 -- May 2026}
   \begin{itemize}
-    \item Built and deployed the website for an education research and evaluation consultancy serving 30+ partner organizations.
-    \item Managed post-launch content updates, deployments, and technical support as services evolved.
+    \item Built backend services for gaming communities, tracking game statistics for 6M+ players and handling 100M+ lifetime requests.
+    \item Launched and maintained the website for an education research and evaluation consultancy serving 30+ partner organizations.
   \end{itemize}
 \end{entries}
 
 \resumesection{SELECTED PROJECTS}
 \begin{entries}
   \project{LibreWave}{https://github.com/zhgmx/LibreWave}{Rust, Linux, ALSA, PipeWire, USB, GPUI}
-    {Linux-native audio control and mixing software for Elgato Wave hardware.}
   \begin{itemize}
-    \item Built a Linux audio-control application for Elgato Wave:3 with a Rust daemon, CLI, and native interface supporting hardware controls and independent monitor and stream mixes.
-    \item Implemented reverse-engineered USB controls with device-state validation, readback verification, and rollback on failed writes.
-    \item Developed a 48 kHz audio mixer with allocation-free processing, integrating ALSA audio I/O, PipeWire routing, and persistent profiles.
+    \item Built a native Linux app and CLI for the Elgato Wave:3 with automatic per-app audio routing and separate mixes for headphones and streaming.
+    \item Implemented reverse-engineered USB controls for gain, mute, and Clipguard with readback verification and rollback. Blocked writes on unsupported firmware.
+    \item Built an allocation-free 48 kHz mixer for up to 12 inputs and used adaptive resampling to compensate for clock drift between the Wave:3 and PipeWire.
   \end{itemize}
 
   \project{OpenUtils}{https://github.com/zhgmx/OpenUtils}{Java, Minecraft Forge, Mixin}
-    {Modular Minecraft client mod with customizable HUD tools and gameplay utilities.}
   \begin{itemize}
     \item Built a modular Minecraft client mod with 32 feature modules, configurable feature lifecycles, and a drag-and-drop HUD editor with persistent layouts.
     \item Published 21 releases with 670 Forge-JAR downloads.
   \end{itemize}
+
+  \item \textbf{Pi Web}\enspace\textbar\enspace \textit{TypeScript, Bun, Pi SDK, WebSockets, systemd, Tailscale}\par
+  \begin{itemize}
+    \item Built a browser workspace for the Pi coding harness, embedding its SDK in a Bun server and sharing native session history between the terminal and browser.
+    \item Implemented WebSocket updates that replay missed events on reconnect, with controls to delegate, monitor, follow up on, and cancel background tasks.
+    \item Deployed per-user systemd services with private Tailscale access and separate credentials, sessions, and extensions.
+  \end{itemize}
+
+  \item \textbf{Self-Hosted Infrastructure}\enspace\textbar\enspace \textit{NixOS, Hetzner, Podman, Caddy, Tailscale}\par
+  \begin{itemize}
+    \item Run public websites, a mail server for three domains, and remote AI-assisted development on a dedicated host. Deploy changes via NixOS rebuilds from a Git-tracked flake with 13 modules and three custom packages.
+  \end{itemize}
 \end{entries}
 
 \resumesection{SKILLS}
-\begin{entries}[itemsep=3pt]
-  \item \textbf{Languages:} TypeScript, JavaScript, Java, Kotlin, Rust, SQL
-  \item \textbf{Web \& Frameworks:} React, Next.js, SvelteKit, Vite, Tailwind CSS, Express, Node.js, Bun
-  \item \textbf{Tools \& Platforms:} Git, Docker, Podman, Cloudflare, Tailscale, Linux, Technolutions Slate
-  \item \textbf{Databases:} Microsoft SQL Server, SQLite
-  \item \textbf{Testing \& Development:} Automated testing, code review, AI-assisted development
+\begin{entries}[itemsep=3pt, before=\raggedright]
+  \item \textbf{Languages:} Java, Kotlin, TypeScript, JavaScript, Rust, SQL, Nix
+  \item \textbf{Technologies:} React, Next.js, SvelteKit, Vite, Express, Node.js, Bun, WebSockets, Microsoft SQL Server, SQLite
+  \item \textbf{Tools:} Git, Docker, Podman, Linux, systemd, Cloudflare, Tailscale, Technolutions Slate, Modern Campus CMS
+  \item \textbf{Concepts:} Full-Stack Development, Automated Testing, Code Review, Machine Learning,
+    \mbox{AI-Assisted Development}
 \end{entries}
 
 \end{document}
